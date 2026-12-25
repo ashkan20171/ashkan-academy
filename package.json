@@ -1,0 +1,53 @@
+{
+  "name": "ashkan-academy",
+  "private": true,
+  "version": "1.72.0",
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently -k -n WEB,API -c blue,green \"vite\" \"node --watch server/index.js\"",
+    "dev:api": "node --watch server/index.js",
+    "dev:all": "npm run dev",
+    "build": "vite build",
+    "preview": "vite preview",
+    "start:api": "node server/index.js",
+    "test": "node --test",
+    "test:integration": "node --test tests/*.test.js",
+    "check": "node --check server/index.js && node --check server/learning-coach.js && node --check tests/learning-coach.test.js && node --check server/learning-coach.js && node --check tests/learning-coach.test.js && node --check server/learning-coach.js && node --check tests/learning-coach.test.js && node --check server/learning-intelligence.js && node --check tests/learning-intelligence.test.js && node --check server/learning-analytics.js && node --check tests/learning-analytics.test.js && node --check server/career-intelligence.js && node --check tests/career-intelligence.test.js && node --check server/project-showcase.js && node --check tests/project-showcase.test.js && node --check server/project-learning.js && node --check tests/project-learning.test.js && node --check server/career-roadmap.js && node --check tests/career-roadmap.test.js && node --check server/hiring-center.js && node --check tests/hiring-center.test.js && node --check src/dashboard.js && node --check server/live-sessions.js && node --check tests/live-sessions.test.js && node --check server/storage/index.js && node --check scripts/migrate-video-storage.js && node --check server/storage/local-storage.js && node --check server/storage/s3-storage.js && node --check server/storage/s3-storage.js && node --check server/storage/keys.js && node --check server/video-analytics.js && node --check server/video-player.js && node --check server/video-upload.js && node --check server/video-processing.js && node --check server/video-processing-utils.js && node --check server/media-upload.js && node --check server/academy-content.js && node --check server/academy-content.js && node --check server/academy-tenancy.js && node --check server/openapi.js && node --check server/saas-platform.js && node --check server/auth.js && node --check server/request-security.js && node --check server/subscriptions.js && node --check server/payment-gateways.js && node --check server/database.js && node --check server/openapi.js && node --check server/audit.js && node --check src/main.js && node --check src/dashboard.js && node --check scripts/backup.js && node --check scripts/restore.js && node --check playwright.config.js && node --check server/hls.js && node --check tests/hls.test.js && node --check server/video-delivery.js && node --check server/lesson-ai.js && node --check server/spaced-repetition.js && node --check tests/video-delivery.test.js && node --check tests/lesson-ai.test.js && node --check tests/spaced-repetition.test.js && node --check server/gamification.js && node --check tests/gamification.test.js && node --check server/community.js && node --check tests/community.test.js && node --check server/messaging.js && node --check tests/messaging.test.js && node --check server/public-portfolio.js && node --check tests/public-portfolio.test.js && node --check public/projects.js && node --check server/live-learning-tutor.js && node --check tests/live-learning-tutor.test.js && node --check server/database.js && node --check server/voice-learning.js && node --check tests/voice-learning.test.js && node --check server/language-lab.js && node --check tests/language-lab.test.js && node --check server/language-assessment.js && node --check tests/language-assessment.test.js && node --check server/language-path.js && node --check tests/language-path.test.js && node --check server/learning-scheduler.js && node --check tests/learning-scheduler.test.js && node --check server/smart-notifications.js && node --check tests/smart-notifications.test.js && node --check server/realtime-notifications.js && node --check tests/realtime-notifications.test.js && node --check server/notification-delivery.js && node --check tests/notification-delivery.test.js && node --check server/offline-learning.js && node --check tests/offline-learning.test.js && node --check server/offline-downloads.js && node --check tests/offline-downloads.test.js && node --check server/runtime-support.js && node --check scripts/check-runtime.js && node --check tests/runtime-support.test.js && node --check server/observability.js && node --check tests/observability.test.js",
+    "db:backup": "node scripts/backup.js",
+    "db:restore": "node scripts/restore.js",
+    "test:e2e": "playwright test",
+    "dev:web": "vite",
+    "storage:migrate:videos": "node scripts/migrate-video-storage.js",
+    "doctor": "node scripts/check-runtime.js",
+    "test:migrations": "node --test tests/database-migrations.test.js",
+    "predev": "npm run doctor",
+    "predev:api": "npm run doctor",
+    "prestart:api": "npm run doctor"
+  },
+  "dependencies": {
+    "dotenv": "^16.6.1",
+    "express": "^5.1.0",
+    "express-rate-limit": "^8.0.1",
+    "helmet": "^8.1.0",
+    "better-sqlite3": "13.2.0",
+    "bcryptjs": "^3.0.2",
+    "jsonwebtoken": "^9.0.2",
+    "cookie-parser": "^1.4.7",
+    "qrcode": "^1.5.4",
+    "nodemailer": "^7.0.5",
+    "hls.js": "^1.6.15",
+    "@aws-sdk/client-s3": "^3.850.0",
+    "web-push": "^3.6.7"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.1.11",
+    "concurrently": "^9.2.0",
+    "tailwindcss": "^4.1.11",
+    "vite": "^7.0.6",
+    "@playwright/test": "^1.55.0"
+  },
+  "engines": {
+    "node": ">=22 <27",
+    "npm": ">=10"
+  }
+}
